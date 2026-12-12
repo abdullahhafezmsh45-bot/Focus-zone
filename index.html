@@ -39,10 +39,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #cams{padding:0;justify-content:flex-end;background:#0b1530;color:#fff}
 #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #cams.photo{background-size:cover;background-position:center}
-#zone{position:absolute;left:50%;top:42%;width:130px;height:240px;margin:-120px 0 0 -65px;border:2px solid #9fc0ff;background:
-linear-gradient(#ffffff33 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff33 1px,transparent 1px) 0 0/26px 26px,#2f6bffa6;
-display:grid;place-items:center;box-shadow:0 0 40px #2f6bff99;touch-action:none}
-#zone svg{width:44px;height:44px;fill:#fff}
+#zone{position:absolute;left:50%;top:45%;width:0;height:0;pointer-events:none}
+#zone svg{position:absolute;overflow:visible;width:1px;height:1px}
 .sheet{position:relative;width:100%;padding:18px 22px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#0b1530ee 40%);display:flex;flex-direction:column;align-items:center;gap:10px}
 .sheet p{color:#c5d3f5;font-size:14px}
 .sheet b{font-size:18px}
@@ -75,10 +73,9 @@ button.g{background:transparent;border:0;box-shadow:none}
 .blue{background:transparent}
 .big{color:#fff}
 #go{background:linear-gradient(100deg,#6366f1cc,#06b6d4cc)}
-/* 3d box */
-#zone{border:3px solid #cfe0ff;border-radius:22px;background:linear-gradient(135deg,#1d3fa8cc,#2f6bff66 55%,#7dd3fc55);box-shadow:inset 14px 16px 22px #04103acc,inset -6px -6px 14px #bfe3ff66,1px 1px 0 #5b8cff,3px 3px 0 #4a7bf0,5px 5px 0 #4170e0,7px 7px 0 #3763cc,9px 9px 0 #2f57b8,11px 11px 0 #284ba3,13px 13px 0 #21408e,15px 15px 0 #1b3578,28px 34px 36px #000a}
-#zone::before{content:"";position:absolute;inset:14px;border-radius:12px;border:1px solid #ffffff59;background:linear-gradient(160deg,#ffffff2e,transparent 45%);pointer-events:none}
-#zone svg{filter:drop-shadow(4px 6px 3px #0008)}
+/* focus zone */
+#cams .sheet{background:linear-gradient(transparent,#000c 35%,#000e);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:44px}
+#cams .sheet b{font-size:20px}
 </style>
 </head>
 <body>
@@ -95,14 +92,14 @@ button.g{background:transparent;border:0;box-shadow:none}
 
 <section class="s" id="cams">
   <video id="cam" playsinline muted autoplay></video>
-  <div id="zone"><svg><use href="#lk"/></svg></div>
+  <div id="zone"><svg id="box" aria-hidden="true"></svg></div>
   <div class="sheet">
-    <b>المربع الأزرق هو مكان الموبايل</b>
-    <p>اسحبه لمكانه على المكتب، اقرص للتكبير، ولف بإصبعين. بعدها اضغط تثبيت.</p>
+    <b>منطقة التركيز اتحطت</b>
+    <p>اسحب علشان تحركها، اقرص للحجم، ولف بصباعين للمحاذاة.<br>حط الموبايل على وشه جواها علشان تبدأ.</p>
     <p class="msg" id="camMsg"></p>
     <button class="g" id="photoBtn" style="display:none;color:#c5d3f5">صوّر مكتبك بكاميرا الموبايل</button>
     <input type="file" id="photo" accept="image/*" capture="environment" hidden>
-    <button id="lockzone">تثبيت</button>
+    <button id="lockzone">ابدأ</button>
   </div>
 </section>
 
@@ -168,7 +165,19 @@ function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function setRing(p){document.querySelectorAll('.prog').forEach(c=>c.style.strokeDashoffset=289*(1-clamp(p,0,1)))}
 
 /* camera with the blue box */
-function draw(){$('zone').style.transform=`translate(${Z.x}px,${Z.y}px) rotate(${Z.r}rad) scale(${Z.s})`}
+function draw(){
+  const c=Math.cos(Z.r),n=Math.sin(Z.r),T=.87,ct=Math.cos(T),st=Math.sin(T),D=7;
+  const pr=(x,y,z)=>{const rx=x*c-z*n,rz=x*n+z*c,k=80*D/(D-y*st-rz*ct);return [rx*k,-(y*ct-rz*st)*k]};
+  const path=a=>'M'+a.map(p=>pr(...p).map(v=>v.toFixed(1)).join(' ')).join('L');
+  let grid='';for(let i=-2.5;i<=2.5;i+=.5)grid+=path([[i,0,-2.5],[i,0,2.5]])+path([[-2.5,0,i],[2.5,0,i]]);
+  const b=[[-.55,0,-1],[.55,0,-1],[.55,0,1],[-.55,0,1]],t=b.map(p=>[p[0],.85,p[2]]);
+  const faces=[b,...[0,1,2,3].map(i=>[b[i],b[(i+1)%4],t[(i+1)%4],t[i]]),t];
+  const [lx,ly]=pr(0,.85,-.3);
+  $('box').innerHTML=`<path d="${grid}" fill="none" stroke="#fff" stroke-opacity=".22"/>`+
+    faces.map(f=>`<path d="${path(f)}Z" fill="#2f6bff" fill-opacity=".27" stroke="#cfe2ff" stroke-width="1.4" stroke-linejoin="round"/>`).join('')+
+    `<use href="#lk" x="${lx-17}" y="${ly-17}" width="34" height="34" fill="#fff"/>`;
+  $('zone').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;
+}
 async function openCam(){
   const p=$('cams');p.style.backgroundImage='';p.classList.remove('photo');$('camMsg').textContent='';$('photoBtn').style.display='none';
   try{
@@ -181,7 +190,7 @@ async function openCam(){
     $('photoBtn').style.display='block';
   }
 }
-$('go').onclick=()=>{Z.x=Z.y=0;Z.s=1;Z.r=0;draw();show('cams');openCam()};
+$('go').onclick=()=>{Z.x=Z.y=0;Z.s=1;Z.r=-.18;draw();show('cams');openCam()};
 $('photoBtn').onclick=()=>$('photo').click();
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('cams');p.style.backgroundImage='url('+URL.createObjectURL(f)+')';p.classList.add('photo');$('camMsg').textContent=''};
 const P=new Map();let g=null;const pl=$('cams');
