@@ -76,6 +76,22 @@ button.g{background:transparent;border:0;box-shadow:none}
 /* focus zone */
 #cams .sheet{background:linear-gradient(transparent,#000c 35%,#000e);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:44px}
 #cams .sheet b{font-size:20px}
+/* session screens, as in the reel */
+#check{background:linear-gradient(#0a45c8,#0b6cff 55%,#0a45c8)}
+#check .ring,#away .ring{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#check .ring{width:200px}
+#run{background:linear-gradient(#05070d 8%,#06456b 40%,#0fb5c9 75%,#8ff3f0);color:#fff;justify-content:flex-start;gap:8px;padding-top:12vh}
+#run p{color:#fff}
+#time{font-size:72px}
+.card{position:relative;overflow:hidden;width:100%;max-width:320px;aspect-ratio:1.6;margin:auto 0;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:linear-gradient(135deg,#2a1a8f,#5b3fd6 50%,#1d2a9e);box-shadow:0 18px 40px #0007}
+.card i{width:40px;height:30px;border-radius:6px;background:#e8e4d8;align-self:flex-end}
+.card b{font-size:34px;font-variant-numeric:tabular-nums}
+#pause{background:#fff;color:#0b1530;border-radius:40px;font-size:22px}
+#run .g{color:#04323c}
+#away{background:#0c0c0e}
+#away p{color:#b9b9c0}
+#away h1{color:#fff;font-size:30px}
+#away .ring{margin:auto 0;width:220px}
 </style>
 </head>
 <body>
@@ -95,41 +111,33 @@ button.g{background:transparent;border:0;box-shadow:none}
   <div id="zone"><svg id="box" aria-hidden="true"></svg></div>
   <div class="sheet">
     <b>منطقة التركيز اتحطت</b>
-    <p>اسحب علشان تحركها، اقرص للحجم، ولف بصباعين للمحاذاة.<br>حط الموبايل على وشه جواها علشان تبدأ.</p>
+    <p>اسحب علشان تحركها، اقرص للحجم، ولف بصباعين للمحاذاة.<br>قرّب الموبايل من الصندوق علشان تدخل جواه وتبدأ.</p>
     <p class="msg" id="camMsg"></p>
     <button class="g" id="photoBtn" style="display:none;color:#c5d3f5">صوّر مكتبك بكاميرا الموبايل</button>
     <input type="file" id="photo" accept="image/*" capture="environment" hidden>
-    <button id="lockzone">ابدأ</button>
+    <button class="g" id="lockzone" style="color:#c5d3f5">ابدأ من غير تقريب</button>
   </div>
 </section>
 
 <section class="s blue" id="check">
-  <h1>حط الموبايل في المربع</h1>
-  <div class="ring">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff33" stroke-width="3"/><circle class="prog" cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
-    <div class="c"><svg><use href="#lk"/></svg></div>
-  </div>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff33" stroke-width="3"/><circle class="prog" cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><div class="c"><svg><use href="#lk"/></svg></div></div>
   <p id="chk">بتأكد إن الموبايل اتحط وثبت…</p>
 </section>
 
-<section class="s blue" id="run">
-  <p>جاري كسب وقت الشاشة</p>
-  <div class="ring">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff33" stroke-width="3"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
-    <div class="c"><svg><use href="#lk"/></svg><div id="time">00:00</div></div>
-  </div>
+<section class="s" id="run">
+  <div id="time">0:00</div>
+  <p>جاري كسب وقت الشاشة…</p>
+  <div class="card"><i></i><div><b id="credits">0.00</b> رصيد</div><small>منطقة التركيز</small></div>
   <p id="warn"></p>
-  <button class="g" id="sim" style="color:#d6e2ff">جرّب الشيل</button>
-  <button class="g" id="stop" style="color:#d6e2ff">إنهاء</button>
+  <button id="pause" aria-label="إيقاف مؤقت">⏸&#xFE0E;</button>
+  <button class="g" id="stop">إنهاء</button>
 </section>
 
 <section class="s" id="away">
-  <h1>رجّعه</h1>
-  <p>الموبايل اتشال. حطه تاني في المربع عشان الوقت يكمّل.</p>
-  <div class="ring">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff4d4d44" stroke-width="3"/><circle class="prog" cx="50" cy="50" r="46" fill="none" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
-    <div class="c"><svg style="fill:#ff4d4d"><use href="#lk"/></svg></div>
-  </div>
+  <h1>ممنوع الموبايل</h1>
+  <p>لسه مخلصتش. ارجع لشغلك.</p>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff33" stroke-width="3"/><circle class="prog" cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><div class="c"><svg viewBox="0 0 48 48" style="fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round"><rect x="16" y="8" width="16" height="32" rx="4"/><path d="M9 17q-4 7 0 14M39 17q4 7 0 14M3 13q-6 11 0 22M45 13q6 11 0 22"/></svg><p>خليني ثابت</p></div></div>
+  <p id="chances"></p>
 </section>
 
 <section class="s" id="done">
@@ -143,7 +151,7 @@ button.g{background:transparent;border:0;box-shadow:none}
 (function(){
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const nums=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-let mins=60,left=0,endAt=0,tick=null,stream=null,wake=null,mode='idle',hits=0,still0=0,ref=null,prev=null,nag=null,fall=null;
+let mins=60,left=0,endAt=0,tick=null,stream=null,wake=null,mode='idle',chances=3,hold=0,hits=0,still0=0,ref=null,prev=null,nag=null,fall=null;
 const Z={x:0,y:0,s:1,r:0};
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id))}
 function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
@@ -165,6 +173,7 @@ function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function setRing(p){document.querySelectorAll('.prog').forEach(c=>c.style.strokeDashoffset=289*(1-clamp(p,0,1)))}
 
 /* camera with the blue box */
+let zm=1;
 function draw(){
   const c=Math.cos(Z.r),n=Math.sin(Z.r),T=.87,ct=Math.cos(T),st=Math.sin(T),D=7;
   const pr=(x,y,z)=>{const rx=x*c-z*n,rz=x*n+z*c,k=80*D/(D-y*st-rz*ct);return [rx*k,-(y*ct-rz*st)*k]};
@@ -176,7 +185,7 @@ function draw(){
   $('box').innerHTML=`<path d="${grid}" fill="none" stroke="#fff" stroke-opacity=".22"/>`+
     faces.map(f=>`<path d="${path(f)}Z" fill="#2f6bff" fill-opacity=".27" stroke="#cfe2ff" stroke-width="1.4" stroke-linejoin="round"/>`).join('')+
     `<use href="#lk" x="${lx-17}" y="${ly-17}" width="34" height="34" fill="#fff"/>`;
-  $('zone').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;
+  $('zone').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s*zm})`;
 }
 async function openCam(){
   const p=$('cams');p.style.backgroundImage='';p.classList.remove('photo');$('camMsg').textContent='';$('photoBtn').style.display='none';
@@ -190,7 +199,36 @@ async function openCam(){
     $('photoBtn').style.display='block';
   }
 }
-$('go').onclick=()=>{Z.x=Z.y=0;Z.s=1;Z.r=-.18;draw();show('cams');openCam()};
+/* bring the phone closer: measure how much the picture grows between frames */
+const cv=document.createElement('canvas'),W=48,H=64;cv.width=W;cv.height=H;
+const cx=cv.getContext('2d',{willReadFrequently:true});
+let scan=null,last=null,acc=0,light=0,darkN=0,born=0,entering=false;
+function sad(a,b,k,dx,dy){let e=0,n=0;for(let y=12;y<H-12;y+=2)for(let x=9;x<W-9;x+=2){
+  const u=Math.round(W/2+(x-W/2)/k+dx),v=Math.round(H/2+(y-H/2)/k+dy);e+=Math.abs(b[y*W+x]-a[v*W+u]);n++}return e/n}
+function best(a,b,k){let m=1e9;for(let dx=-4;dx<=4;dx+=2)for(let dy=-4;dy<=4;dy+=2)m=Math.min(m,sad(a,b,k,dx,dy));return m}
+function look(){
+  const v=$('cam');if(!$('cams').classList.contains('on')){stopScan();return}
+  if(entering||!v.videoWidth||P.size){last=null;return}
+  cx.drawImage(v,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,f=new Uint8Array(W*H);let sum=0;
+  for(let i=0;i<f.length;i++){f[i]=(d[i*4]+d[i*4+1]*2+d[i*4+2])/4;sum+=f[i]}
+  const mean=sum/f.length;
+  if(Date.now()-born<1500){last=f;light=mean;return}
+  darkN=light>60&&mean<light*.35?darkN+1:0;
+  if(last){const one=best(last,f,1);let k=1,m=one;
+    for(const q of [.92,.96,1.04,1.08]){const e=best(last,f,q);if(e<m){m=e;k=q}}
+    if(one-m>one*.04&&one>3)acc=clamp(acc+Math.log(k),0,1);
+    zm+=(Math.exp(acc)-zm)*.6;draw()}
+  last=f;
+  if(acc>=.5||darkN>=3)enter();
+}
+function stopScan(){clearInterval(scan);scan=null}
+function enter(){
+  entering=true;stopScan();buzz(80);beep(520,.12);
+  const z=$('zone');z.style.transition='transform .7s ease-in';
+  Z.x=0;Z.y=0;zm=9/Z.s;draw();
+  setTimeout(()=>{z.style.transition='';if($('cams').classList.contains('on'))$('lockzone').click()},750);
+}
+$('go').onclick=()=>{zm=1;acc=0;darkN=0;light=0;last=null;entering=false;born=Date.now();stopScan();scan=setInterval(look,120);Z.x=Z.y=0;Z.s=1;Z.r=-.18;draw();show('cams');openCam()};
 $('photoBtn').onclick=()=>$('photo').click();
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('cams');p.style.backgroundImage='url('+URL.createObjectURL(f)+')';p.classList.add('photo');$('camMsg').textContent=''};
 const P=new Map();let g=null;const pl=$('cams');
@@ -211,7 +249,7 @@ $('lockzone').onclick=async()=>{
   try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission){await DeviceMotionEvent.requestPermission()}}catch(e){}
   try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  left=mins*60;hits=0;$('warn').textContent='';
+  left=mins*60;chances=3;hits=0;$('warn').textContent='';
   startCheck('check');
 };
 function startCheck(scr){
@@ -222,25 +260,33 @@ function startCheck(scr){
   if(scr==='away'){buzz([300,150,300]);beep(240,.4);nag=setInterval(()=>{beep(240,.3);buzz(300)},2500)}
 }
 function placed(vec){
-  clearTimeout(fall);clearInterval(nag);ref=vec;still0=0;mode='run';buzz(120);beep(700,.15);
+  clearTimeout(fall);clearInterval(nag);ref=vec;still0=0;mode='run';$('pause').textContent='⏸\uFE0E';buzz(120);beep(700,.15);
   endAt=Date.now()+left*1000;show('run');paint();
   clearInterval(tick);tick=setInterval(()=>{left=(endAt-Date.now())/1000;paint();if(left<=0)finish()},250);
 }
 function lifted(){
-  if(mode!=='run')return;clearInterval(tick);left=Math.max(0,(endAt-Date.now())/1000);startCheck('away');
+  if(mode!=='run')return;clearInterval(tick);left=Math.max(0,(endAt-Date.now())/1000);chances--;if(!chances)return fail();
+  $('chances').textContent=chances===2?'فاضل لك فرصتين':'فاضل لك فرصة واحدة';startCheck('away');
 }
-function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60,p=n=>String(n).padStart(2,'0');return (h?p(h)+':':'')+p(m)+':'+p(c)}
-function paint(){$('time').textContent=nums(fmt(Math.max(0,Math.ceil(left))));$('arc').style.strokeDashoffset=289*(left/(mins*60))}
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60,p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(c):m+':'+p(c)}
+function paint(){$('time').textContent=fmt(Math.max(0,Math.ceil(left)));$('credits').textContent=(bankV+(mins*60-Math.max(0,left))/60).toFixed(2)}
+function fail(){clearInterval(nag);mode='idle';buzz([400,200,400]);beep(200,.6);release();result('الجلسة ضاعت',0,'خلصت الفرص، مفيش دقايق اتضافت')}
+function result(t,n,sub){const p=$('done').querySelectorAll('p');p[0].textContent=t;p[1].textContent=sub;$('earn').textContent=nums(n);show('done')}
 function finish(){
   clearInterval(tick);mode='idle';buzz([200,100,200]);beep(880,.3);
-  bankV+=mins;store('fz_bank',bankV);renderBank();$('earn').textContent=nums(mins);release();show('done');
+  bankV+=mins;store('fz_bank',bankV);renderBank();release();result('خلصت الجلسة',mins,'دقيقة اتضافت لرصيدك');
 }
 function end(){clearInterval(tick);clearInterval(nag);clearTimeout(fall);mode='idle';release();show('home');setW()}
-$('stop').onclick=end;$('back').onclick=end;$('sim').onclick=lifted;
+$('stop').onclick=end;$('back').onclick=end;
+$('pause').onpointerdown=()=>{hold=Date.now()+1500};
+$('pause').onclick=()=>{
+  if(mode==='run'){clearInterval(tick);left=Math.max(0,(endAt-Date.now())/1000);mode='paused';$('pause').textContent='كمّل';}
+  else if(mode==='paused'){$('pause').textContent='⏸\uFE0E';startCheck('check')}
+};
 
 /* motion: placed = flat + still for 2.5s; lifted = moved or tilted */
 window.addEventListener('devicemotion',e=>{
-  hits++;
+  hits++;if(Date.now()<hold)return;
   const gg=e.accelerationIncludingGravity,a=e.acceleration,r=e.rotationRate;
   if(!gg||gg.x==null)return;
   const v=[gg.x,gg.y,gg.z],flat=Math.abs(gg.z)>8.3;
